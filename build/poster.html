@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1024, initial-scale=1.0" />
+<title>The Saturday World Ledger — 5 December 2026</title>
+<style>
+  :root {
+    --parchment: #F6F1E7;
+    --ivory: #FBF8F1;
+    --pine: #0E2A25;
+    --pine-deep: #091E1A;
+    --ocean: #123630;
+    --land: #D9CEB8;
+    --coast: #8DA399;
+    --gold: #E2B95F;
+    --hairline: #D5CCB9;
+    --ink: #1A1E1D;
+    --body: #38403D;
+    --muted: #5A6360;
+
+    --politics: #1D5B8C;
+    --security: #C84B31;
+    --economy: #A86E0F;
+    --climate: #1E754E;
+    --sports: #7B2D5F;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 1024px;
+    height: 1024px;
+    overflow: hidden;
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  #poster {
+    width: 1024px;
+    height: 1024px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(226, 185, 95, 0.08), transparent 45%),
+      radial-gradient(circle at 88% 82%, rgba(14, 42, 37, 0.05), transparent 48%),
+      var(--parchment);
+  }
+
+  /* 1. MASTHEAD (100px) */
+  .masthead {
+    height: 100px;
+    width: 1024px;
+    flex: 0 0 100px;
+    background: linear-gradient(135deg, #0E2A25 0%, #123630 62%, #0B231F 100%);
+    border-bottom: 3px solid var(--security);
+    padding: 11px 18px 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .masthead::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: rgba(226, 185, 95, 0.45);
+  }
+
+  .masthead-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    max-width: 720px;
+  }
+
+  .masthead-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.45px;
+    text-transform: uppercase;
+    color: var(--gold);
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .masthead-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    /* Georgia's ascent+descent is ~1.136em; a tighter line box lets glyphs overflow it. */
+    line-height: 1.14;
+    color: var(--ivory);
+    white-space: nowrap;
+  }
+
+  .masthead-sub {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.75px;
+    color: #B9CCC5;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .date-plaque {
+    display: flex;
+    align-items: stretch;
+    background: #143A33;
+    border: 1.5px solid var(--gold);
+    border-radius: 5px;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  .date-plaque-bar {
+    width: 7px;
+    background: var(--security);
+    flex-shrink: 0;
+  }
+
+  .date-plaque-inner {
+    padding: 7px 16px 6px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .date-main {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ivory);
+    line-height: 1.0;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+
+  .date-day {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 3.4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  /* MAIN BODY (888px) */
+  .main-body {
+    height: 888px;
+    width: 1024px;
+    flex: 0 0 888px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    overflow: hidden;
+  }
+
+  /* 2. HERO DECK (326px) */
+  .hero-deck {
+    height: 326px;
+    flex: 0 0 326px;
+    display: grid;
+    grid-template-columns: 584px 394px;
+    gap: 14px;
+  }
+
+  .map-frame {
+    width: 584px;
+    height: 326px;
+    background: var(--pine);
+    border: 1.5px solid #1E463F;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 6px rgba(14, 42, 37, 0.14);
+  }
+
+  .map-canvas {
+    width: 581px;
+    height: 295px;
+    flex: 0 0 295px;
+    display: block;
+    background: var(--ocean);
+  }
+
+  .map-legend {
+    height: 28px;
+    flex: 0 0 28px;
+    background: var(--pine-deep);
+    border-top: 1px solid #204A42;
+    padding: 0 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    color: var(--gold);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .map-legend-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #C7D7D1;
+    letter-spacing: 0.6px;
+  }
+
+  .swatch-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .swatch-box {
+    width: 16px;
+    height: 8px;
+    border-radius: 1.5px;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .lead-column {
+    width: 394px;
+    height: 326px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* SHARED CARD STYLES */
+  .card {
+    background: var(--ivory);
+    border: 1px solid var(--hairline);
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .lead-card {
+    height: 158px;
+    flex: 0 0 158px;
+    border-left-width: 4.5px;
+    padding: 10px 11px 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 106px;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .lead-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    height: 100%;
+  }
+
+  .lead-art {
+    width: 106px;
+    height: 134px;
+    border-radius: 4px;
+    border: 1px solid #DCD3C1;
+    overflow: hidden;
+    background: #F2ECE0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lead-art svg {
+    width: 106px;
+    height: 134px;
+    display: block;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1;
+    min-width: 0;
+  }
+
+  .pin-pill {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #FBF8F1;
+    padding: 2px 5px;
+    border-radius: 3px;
+    line-height: 1.05;
+    flex-shrink: 0;
+    letter-spacing: 0.2px;
+  }
+
+  .card-kicker {
+    font-size: 9.8px;
+    font-weight: 800;
+    letter-spacing: 0.65px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .lead-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19.5px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .lead-body {
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--body);
+    text-wrap: pretty;
+  }
+
+  /* 3. SPOTLIGHT STRIP (204px) */
+  .spotlight-deck {
+    height: 204px;
+    flex: 0 0 204px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .spotlight-card {
+    height: 204px;
+    border-top-width: 3.5px;
+    padding: 9px 11px 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .spotlight-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.12;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .spotlight-art {
+    width: 100%;
+    height: 82px;
+    flex: 0 0 82px;
+    border-radius: 4px;
+    border: 1px solid #DFD7C6;
+    overflow: hidden;
+    background: #F4EFE4;
+  }
+
+  .spotlight-art svg {
+    width: 100%;
+    height: 82px;
+    display: block;
+  }
+
+  .spotlight-body {
+    font-size: 12.8px;
+    line-height: 1.28;
+    color: var(--body);
+    text-wrap: pretty;
+  }
+
+  /* 4. LOWER WIRE GRID (312px) */
+  .wire-deck {
+    height: 312px;
+    flex: 0 0 312px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 98px);
+    gap: 9px;
+  }
+
+  .wire-card {
+    height: 98px;
+    border-left-width: 3.5px;
+    padding: 7px 9px 7px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 3px;
+  }
+
+  .wire-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .wire-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .wire-beat {
+    font-size: 8.6px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .wire-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .wire-body {
+    font-size: 12px;
+    line-height: 1.27;
+    color: var(--body);
+    text-wrap: pretty;
+  }
+
+  /* BEAT COLOR UTILITIES */
+  .b-politics { border-color: var(--hairline); border-left-color: var(--politics); }
+  .b-security { border-color: var(--hairline); border-left-color: var(--security); }
+  .b-economy  { border-color: var(--hairline); border-left-color: var(--economy); }
+  .b-climate  { border-color: var(--hairline); border-left-color: var(--climate); }
+  .b-sports   { border-color: var(--hairline); border-left-color: var(--sports); }
+
+  .t-politics { border-color: var(--hairline); border-top-color: var(--politics); }
+  .t-security { border-color: var(--hairline); border-top-color: var(--security); }
+  .t-economy  { border-color: var(--hairline); border-top-color: var(--economy); }
+  .t-climate  { border-color: var(--hairline); border-top-color: var(--climate); }
+  .t-sports   { border-color: var(--hairline); border-top-color: var(--sports); }
+
+  .bg-politics { background: var(--politics); }
+  .bg-security { background: var(--security); }
+  .bg-economy  { background: var(--economy); }
+  .bg-climate  { background: var(--climate); }
+  .bg-sports   { background: var(--sports); }
+
+  .c-politics { color: var(--politics); }
+  .c-security { color: var(--security); }
+  .c-economy  { color: var(--economy); }
+  .c-climate  { color: var(--climate); }
+  .c-sports   { color: var(--sports); }
+
+  /* 5. FOOTER COLOPHON (36px) */
+  .footer {
+    height: 36px;
+    width: 1024px;
+    flex: 0 0 36px;
+    background: var(--pine);
+    border-top: 2px solid var(--gold);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .beat-legend {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    color: var(--ivory);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(251, 248, 241, 0.85);
+    display: inline-block;
+  }
+
+  .footer-right {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    color: var(--land);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="poster">
+  <!-- 1. TOP MASTHEAD BAND -->
+  <header class="masthead">
+    <div class="masthead-left">
+      <div class="masthead-eyebrow">THE SATURDAY WORLD LEDGER &middot; 6 CONTINENTS &middot; 14 VERIFIED DISPATCHES</div>
+      <h1 class="masthead-title">WORLD IN ONE DAY</h1>
+      <div class="masthead-sub">GLOBAL BRIEFING &middot; ELECTIONS, DIPLOMACY, SECURITY, MARKETS, CLIMATE &amp; SPORT</div>
+    </div>
+    <div class="date-plaque">
+      <div class="date-plaque-bar"></div>
+      <div class="date-plaque-inner">
+        <div class="date-main">5 DEC 2026</div>
+        <div class="date-day">SATURDAY</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN EDITORIAL BODY -->
+  <main class="main-body">
+    <!-- 2. HERO VISUAL DECK -->
+    <section class="hero-deck">
+      <!-- LEFT: PRECISION GLOBAL DISPATCH MAP -->
+      <div class="map-frame">
+        <svg id="world-map" class="map-canvas" viewBox="0 0 580 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Global dispatch map for 5 December 2026">
+          <defs>
+            <clipPath id="mapClip">
+              <rect x="0" y="0" width="580" height="295" />
+            </clipPath>
+            <!-- Night hemisphere (north of the Dec 5 00:00 UTC terminator); path data set by script -->
+            <clipPath id="nightClip">
+              <path id="night-clip-shape" d="M 0 0 Z" />
+            </clipPath>
+          </defs>
+          <!-- Surfaces: DAY ocean #1B4D44 / land #E4DAC4 &middot; NIGHT ocean #0B211D / land #9C9483 -->
+          <rect x="0" y="0" width="580" height="295" fill="#1B4D44" />
+          <g id="layer-night-ocean" clip-path="url(#mapClip)"></g>
+          <g id="layer-graticule" clip-path="url(#mapClip)"></g>
+          <g id="layer-land" clip-path="url(#mapClip)"></g>
+          <g id="layer-land-night" clip-path="url(#nightClip)"></g>
+          <g id="layer-terminator" clip-path="url(#mapClip)"></g>
+          <g id="layer-orbit" clip-path="url(#mapClip)"></g>
+          <g id="layer-pins"></g>
+        </svg>
+        <div class="map-legend">
+          <span>DEC 5 &middot; 00:00 UTC SOLAR TERMINATOR &middot; 14 GLOBAL PINS</span>
+          <span class="map-legend-right">
+            <span class="swatch-item"><span class="swatch-box" style="background:linear-gradient(90deg,#E4DAC4 0 50%,#1B4D44 50% 100%);"></span>DAY</span>
+            <span class="swatch-item"><span class="swatch-box" style="background:linear-gradient(90deg,#9C9483 0 50%,#0B211D 50% 100%);"></span>NIGHT</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- RIGHT: 2 LEAD FEATURE CARDS -->
+      <div class="lead-column">
+        <!-- 01 THE GAMBIA -->
+        <article class="card lead-card b-politics">
+          <div class="lead-text">
+            <div class="card-meta">
+              <span class="pin-pill bg-politics">01</span>
+              <span class="card-kicker c-politics">WEST AFRICA &middot; POLITICS</span>
+            </div>
+            <h2 class="lead-title">The Gambia Votes</h2>
+            <p class="lead-body">Voters head to polls in Banjul as Pres. Adama Barrow seeks a contested 3rd term among 7 candidates under ECOWAS &amp; UN monitors.</p>
+          </div>
+          <div class="lead-art">
+            <!-- Custom SVG: Ballot box with Gambian red-white-blue-white-green tricolor & ballot slip -->
+            <svg viewBox="0 0 106 134" xmlns="http://www.w3.org/2000/svg">
+              <rect width="106" height="134" fill="#EFE8DA" />
+              <!-- Subtle archival sunburst behind ballot -->
+              <circle cx="53" cy="52" r="40" fill="#E6DCC7" />
+              <circle cx="53" cy="52" r="30" fill="none" stroke="#C9BCA3" stroke-width="1" stroke-dasharray="2.5 2.5" />
+              <!-- Gambian tricolor ribbon across top -->
+              <rect x="8" y="8" width="90" height="5" fill="#CE1126" />
+              <rect x="8" y="13" width="90" height="2" fill="#FFFFFF" />
+              <rect x="8" y="15" width="90" height="4.5" fill="#0C1C8C" />
+              <rect x="8" y="19.5" width="90" height="2" fill="#FFFFFF" />
+              <rect x="8" y="21.5" width="90" height="5" fill="#3A7728" />
+              <rect x="8" y="8" width="90" height="18.5" fill="none" stroke="#1A1E1D" stroke-width="0.8" opacity="0.25" />
+
+              <!-- Ballot slip dropping into slot -->
+              <g transform="rotate(-7 53 48)">
+                <rect x="37" y="28" width="32" height="39" rx="2" fill="#FBF8F1" stroke="#1D5B8C" stroke-width="1.5" />
+                <line x1="43" y1="36" x2="63" y2="36" stroke="#9AA5A0" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="43" y1="42" x2="60" y2="42" stroke="#9AA5A0" stroke-width="1.6" stroke-linecap="round" />
+                <!-- Checkmark box -->
+                <rect x="44" y="47" width="11" height="11" rx="1.5" fill="#E8F0F6" stroke="#1D5B8C" stroke-width="1.2" />
+                <path d="M46.5 52.5 L49.2 55.3 L53.5 49.5" fill="none" stroke="#C84B31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <!-- Ballot box isometric front & top -->
+              <polygon points="16,66 90,66 84,58 22,58" fill="#17476E" stroke="#0E2A25" stroke-width="1.2" />
+              <!-- Ballot slot -->
+              <rect x="33" y="61" width="40" height="3.2" rx="1.5" fill="#091E1A" />
+              <!-- Box front face -->
+              <rect x="16" y="66" width="74" height="54" rx="2" fill="#1D5B8C" stroke="#0E2A25" stroke-width="1.3" />
+              <!-- Inner recessed panel -->
+              <rect x="23" y="73" width="60" height="40" rx="1.5" fill="#164A73" stroke="#7BA6C9" stroke-width="0.9" />
+              <!-- Mini tricolor sash on box -->
+              <rect x="23" y="86" width="60" height="3.5" fill="#CE1126" />
+              <rect x="23" y="89.5" width="60" height="1.5" fill="#FFFFFF" />
+              <rect x="23" y="91" width="60" height="3" fill="#0C1C8C" />
+              <rect x="23" y="94" width="60" height="1.5" fill="#FFFFFF" />
+              <rect x="23" y="95.5" width="60" height="3.5" fill="#3A7728" />
+              <text x="53" y="83" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="800" letter-spacing="1.2" fill="#FBF8F1">VOTE 2026</text>
+              <text x="53" y="108.5" text-anchor="middle" font-family="Consolas, monospace" font-size="7.5" font-weight="700" fill="#E2B95F">BANJUL</text>
+              <!-- Base shadow -->
+              <ellipse cx="53" cy="124" rx="38" ry="3.5" fill="#0E2A25" opacity="0.16" />
+            </svg>
+          </div>
+        </article>
+
+        <!-- 02 DOHA FORUM & HORMUZ RESCUE -->
+        <article class="card lead-card b-security">
+          <div class="lead-text">
+            <div class="card-meta">
+              <span class="pin-pill bg-security">02</span>
+              <span class="card-kicker c-security">MIDDLE EAST &middot; DIPLOMACY &amp; SECURITY</span>
+            </div>
+            <h2 class="lead-title">Doha Forum &amp; Hormuz Rescue</h2>
+            <p class="lead-body">24th Doha Forum opens in Qatar (&ldquo;Redefining Global Trust&rdquo;) as a U.S. naval drone rescues a downed F-16 pilot near Hormuz.</p>
+          </div>
+          <div class="lead-art">
+            <!-- Custom SVG: Doha architectural arch + sea-surface naval drone rescuing parachute pilot -->
+            <svg viewBox="0 0 106 134" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="dohaSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0E2A25" />
+                  <stop offset="100%" stop-color="#1E4B42" />
+                </linearGradient>
+                <linearGradient id="hormuzSea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1A5478" />
+                  <stop offset="100%" stop-color="#0E2A3D" />
+                </linearGradient>
+              </defs>
+              <!-- Upper half: Doha pointed Islamic arch -->
+              <rect x="0" y="0" width="106" height="66" fill="url(#dohaSky)" />
+              <!-- Crescent / sun glow -->
+              <circle cx="53" cy="36" r="16" fill="#E2B95F" opacity="0.22" />
+              <!-- Pointed Arch Frame -->
+              <path d="M12,66 L12,10 L94,10 L94,66 L80,66 L80,44 C80,27 65,18 53,13 C41,18 26,27 26,44 L26,66 Z" fill="#EFE7D6" stroke="#D5C7AD" stroke-width="1" />
+              <path d="M26,66 L26,44 C26,27 41,18 53,13 C65,18 80,27 80,44 L80,66" fill="none" stroke="#E2B95F" stroke-width="1.6" />
+              <!-- Minimalist Doha skyline inside arch -->
+              <rect x="35" y="45" width="7" height="21" fill="#E2B95F" opacity="0.65" />
+              <rect x="44" y="34" width="8" height="32" fill="#FBF8F1" opacity="0.82" />
+              <polygon points="44,34 48,26 52,34" fill="#FBF8F1" opacity="0.82" />
+              <rect x="55" y="39" width="9" height="27" fill="#D9CEB8" opacity="0.75" />
+              <rect x="66" y="49" width="6" height="17" fill="#E2B95F" opacity="0.55" />
+              <!-- Banner pill: ivory on dark pine (~14:1 contrast) -->
+              <rect x="21" y="50.5" width="64" height="13" rx="6.5" fill="#0B231F" stroke="#F0CA6E" stroke-width="0.9" />
+              <text x="53" y="60.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="800" letter-spacing="1.1" fill="#FBF8F1">DOHA 24TH</text>
+
+              <!-- Divider bar -->
+              <rect x="0" y="66" width="106" height="3" fill="#C84B31" />
+
+              <!-- Lower half: Strait of Hormuz parachute & naval rescue drone -->
+              <rect x="0" y="69" width="106" height="65" fill="url(#hormuzSea)" />
+              <!-- Parachute canopy -->
+              <path d="M22,88 C22,74 48,74 48,88 Z" fill="#C84B31" stroke="#FBF8F1" stroke-width="1" />
+              <path d="M28,88 C30,78 40,78 42,88 Z" fill="#FBF8F1" opacity="0.9" />
+              <!-- Shroud lines -->
+              <line x1="23" y1="88" x2="35" y2="103" stroke="#E8DFCE" stroke-width="0.9" />
+              <line x1="35" y1="88" x2="35" y2="103" stroke="#E8DFCE" stroke-width="0.9" />
+              <line x1="47" y1="88" x2="35" y2="103" stroke="#E8DFCE" stroke-width="0.9" />
+              <!-- Pilot beacon -->
+              <circle cx="35" cy="105" r="3" fill="#E2B95F" stroke="#FBF8F1" stroke-width="0.9" />
+              <circle cx="35" cy="105" r="6.5" fill="none" stroke="#E2B95F" stroke-width="0.9" stroke-dasharray="2 2" />
+
+              <!-- Sea waves -->
+              <path d="M0,111 Q13,106 26,111 T52,111 T78,111 T106,111 L106,134 L0,134 Z" fill="#113B57" />
+              <path d="M0,120 Q16,115 32,120 T64,120 T96,120 T106,120" fill="none" stroke="#5EA1C7" stroke-width="1.1" opacity="0.65" />
+
+              <!-- Unmanned naval rescue drone (USV) -->
+              <polygon points="56,114 93,114 98,108 62,108" fill="#E5DDD0" stroke="#091E1A" stroke-width="1" />
+              <rect x="70" y="102" width="13" height="6" rx="1" fill="#C84B31" />
+              <line x1="76.5" y1="95" x2="76.5" y2="102" stroke="#FBF8F1" stroke-width="1.3" />
+              <circle cx="76.5" cy="94.5" r="1.8" fill="#E2B95F" />
+              <!-- Rescue radar arc -->
+              <path d="M62,104 Q54,100 45,104" fill="none" stroke="#E2B95F" stroke-width="1.1" stroke-dasharray="2 1.8" />
+              <text x="53" y="130" text-anchor="middle" font-family="Consolas, monospace" font-size="7.2" font-weight="700" letter-spacing="0.8" fill="#E2B95F">HORMUZ USV</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. MIDDLE ILLUSTRATED SPOTLIGHT STRIP (204px) -->
+    <section class="spotlight-deck">
+      <!-- 03 USA JOBS SHOCK -->
+      <article class="card spotlight-card t-economy">
+        <div class="card-meta">
+          <span class="pin-pill bg-economy">03</span>
+          <span class="card-kicker c-economy">USA &middot; ECONOMY</span>
+        </div>
+        <h2 class="spotlight-title">U.S. Jobs Shock: &minus;6,000</h2>
+        <div class="spotlight-art">
+          <svg viewBox="0 0 300 82" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="82" fill="#F5EFE3" />
+            <!-- Subtle horizontal grid -->
+            <line x1="12" y1="16" x2="188" y2="16" stroke="#DDD3BE" stroke-width="0.9" stroke-dasharray="2 2" />
+            <line x1="12" y1="36" x2="188" y2="36" stroke="#DDD3BE" stroke-width="0.9" stroke-dasharray="2 2" />
+            <!-- Zero baseline -->
+            <line x1="12" y1="54" x2="192" y2="54" stroke="#1A1E1D" stroke-width="1.4" />
+            <text x="195" y="57" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="#5A6360">0</text>
+            <!-- Prior months: schematic positive job-gain bars (illustrative heights, no values) -->
+            <rect x="20" y="24" width="24" height="30" rx="2" fill="#6F948A" />
+            <rect x="54" y="31" width="24" height="23" rx="2" fill="#6F948A" />
+            <rect x="88" y="16" width="24" height="38" rx="2" fill="#6F948A" />
+            <rect x="122" y="27" width="24" height="27" rx="2" fill="#6F948A" />
+            <!-- Nov shock negative bar -->
+            <rect x="156" y="54" width="26" height="22" rx="2" fill="#C84B31" stroke="#8E2A17" stroke-width="1" />
+            <path d="M169 58.5 L169 69 M165 65.5 L169 70 L173 65.5" fill="none" stroke="#FBF8F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Month labels -->
+            <text x="32" y="65" text-anchor="middle" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="#5A6360">JUL</text>
+            <text x="66" y="65" text-anchor="middle" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="#5A6360">AUG</text>
+            <text x="100" y="65" text-anchor="middle" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="#5A6360">SEP</text>
+            <text x="134" y="65" text-anchor="middle" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="#5A6360">OCT</text>
+            <text x="169" y="48" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" font-weight="800" fill="#C84B31">NOV</text>
+            <!-- Right KPI callout box -->
+            <rect x="206" y="8" width="84" height="34" rx="4" fill="#0E2A25" />
+            <text x="248" y="24" text-anchor="middle" font-family="Consolas, monospace" font-size="16" font-weight="800" fill="#F29B7E">&minus;6,000</text>
+            <text x="248" y="36" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="700" letter-spacing="0.8" fill="#D9CEB8">NOV PAYROLLS</text>
+            <!-- Jobless rate badge -->
+            <rect x="206" y="47" width="84" height="27" rx="4" fill="#A86E0F" />
+            <text x="248" y="60.5" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="800" fill="#FBF8F1">4.0%</text>
+            <text x="248" y="70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7" font-weight="700" letter-spacing="0.7" fill="#FBF8F1">JOBLESS RATE</text>
+          </svg>
+        </div>
+        <p class="spotlight-body">Nov. payrolls unexpectedly fall 6,000 (jobless rate 4.0%); Treasury yields slide as AI tech shares swing.</p>
+      </article>
+
+      <!-- 04 AUSTRALIA HEATWAVE -->
+      <article class="card spotlight-card t-climate">
+        <div class="card-meta">
+          <span class="pin-pill bg-climate">04</span>
+          <span class="card-kicker c-climate">AUSTRALIA &middot; CLIMATE</span>
+        </div>
+        <h2 class="spotlight-title">42.2&deg;C Summer Heatwave</h2>
+        <div class="spotlight-art">
+          <svg viewBox="0 0 300 82" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="heatBg" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#F8EAD5" />
+                <stop offset="50%" stop-color="#F4DDBF" />
+                <stop offset="64%" stop-color="#EFC89D" />
+                <stop offset="74%" stop-color="#DE9A66" />
+                <stop offset="83%" stop-color="#B8673F" />
+                <stop offset="91%" stop-color="#704634" />
+                <stop offset="100%" stop-color="#2C3A33" />
+              </linearGradient>
+            </defs>
+            <rect width="300" height="82" fill="url(#heatBg)" />
+            <!-- Radiant geometric sun -->
+            <g transform="translate(46 41)">
+              <circle r="28" fill="#E2B95F" opacity="0.22" />
+              <circle r="20" fill="#D97B29" opacity="0.32" />
+              <g stroke="#C84B31" stroke-width="2" stroke-linecap="round">
+                <line x1="0" y1="-27" x2="0" y2="-21" />
+                <line x1="0" y1="21" x2="0" y2="27" />
+                <line x1="-27" y1="0" x2="-21" y2="0" />
+                <line x1="21" y1="0" x2="27" y2="0" />
+                <line x1="-19" y1="-19" x2="-15" y2="-15" />
+                <line x1="15" y1="15" x2="19" y2="19" />
+                <line x1="19" y1="-19" x2="15" y2="-15" />
+                <line x1="-15" y1="15" x2="-19" y2="19" />
+              </g>
+              <circle r="13.5" fill="#C84B31" />
+              <circle r="7.5" fill="#E2B95F" />
+            </g>
+            <!-- Thermometer -->
+            <g transform="translate(100 8)">
+              <rect x="6" y="2" width="12" height="48" rx="6" fill="#FBF8F1" stroke="#1A1E1D" stroke-width="1.5" />
+              <circle cx="12" cy="56" r="10.5" fill="#FBF8F1" stroke="#1A1E1D" stroke-width="1.5" />
+              <!-- Mercury high level -->
+              <rect x="9" y="10" width="6" height="44" rx="3" fill="#C84B31" />
+              <circle cx="12" cy="56" r="7.2" fill="#C84B31" />
+              <!-- Tick marks -->
+              <line x1="21" y1="12" x2="27" y2="12" stroke="#C84B31" stroke-width="1.4" />
+              <line x1="21" y1="23" x2="26" y2="23" stroke="#5A6360" stroke-width="1.1" />
+              <line x1="21" y1="34" x2="26" y2="34" stroke="#5A6360" stroke-width="1.1" />
+              <line x1="21" y1="45" x2="26" y2="45" stroke="#5A6360" stroke-width="1.1" />
+            </g>
+            <!-- Temperature callout -->
+            <text x="135" y="34" font-family="Consolas, monospace" font-size="22" font-weight="800" fill="#9E2F1A">42.2&deg;C</text>
+            <text x="135.5" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="800" letter-spacing="0.6" fill="#38403D">OUTBACK PEAK</text>
+            <text x="135.5" y="61" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#4E5754">SYDNEY ~40&deg;C</text>
+
+            <!-- Fire ban badge -->
+            <g transform="translate(250 33)">
+              <circle r="21.5" fill="#173D36" stroke="#E2B95F" stroke-width="1.3" />
+              <!-- Flame silhouette -->
+              <path d="M0,-13 C6,-7 9,-1 7,6 C5,11 -5,11 -7,6 C-9,0 -4,-6 0,-13 Z" fill="#C84B31" />
+              <path d="M0,-4 C3,-1 4,3 2.5,6.5 C1.5,8.5 -1.5,8.5 -2.5,6.5 C-4,3 -2,-1 0,-4 Z" fill="#E2B95F" />
+              <!-- Slash -->
+              <circle r="16" fill="none" stroke="#FBF8F1" stroke-width="2.2" />
+              <line x1="-11.3" y1="-11.3" x2="11.3" y2="11.3" stroke="#FBF8F1" stroke-width="2.4" />
+            </g>
+            <!-- Centered label pill below the icon (10px clear of the bottom edge) -->
+            <rect x="213" y="60" width="74" height="12" rx="6" fill="#0E2A25" stroke="#E2B95F" stroke-width="0.9" />
+            <text x="250" y="68.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" letter-spacing="0.7" fill="#F0CA6E">TOTAL FIRE BAN</text>
+          </svg>
+        </div>
+        <p class="spotlight-body">Outback hits 42.2&deg;C &amp; Sydney nears 40&deg;C; Total Fire Bans enforced across Greater Sydney &amp; Blue Mountains.</p>
+      </article>
+
+      <!-- 05 INDONESIA PAPUA UNREST -->
+      <article class="card spotlight-card t-security">
+        <div class="card-meta">
+          <span class="pin-pill bg-security">05</span>
+          <span class="card-kicker c-security">INDONESIA &middot; CRISIS</span>
+        </div>
+        <h2 class="spotlight-title">Papua Unrest Toll Hits 62</h2>
+        <div class="spotlight-art">
+          <svg viewBox="0 0 300 82" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="82" fill="#102F2A" />
+            <!-- Subtle map grid -->
+            <line x1="0" y1="28" x2="300" y2="28" stroke="#1E4B43" stroke-width="0.8" />
+            <line x1="0" y1="56" x2="300" y2="56" stroke="#1E4B43" stroke-width="0.8" />
+            <line x1="65" y1="0" x2="65" y2="82" stroke="#1E4B43" stroke-width="0.8" />
+            <line x1="130" y1="0" x2="130" y2="82" stroke="#1E4B43" stroke-width="0.8" />
+            <line x1="195" y1="0" x2="195" y2="82" stroke="#1E4B43" stroke-width="0.8" />
+            <!-- Stylized Indonesian archipelago: Sumatra, Java, Borneo, Sulawesi, Maluku, Papua -->
+            <path d="M12,35 L31,52 L26,57 L9,40 Z" fill="#8DA399" opacity="0.55" />
+            <path d="M35,58 L69,62 L68,66 L34,62 Z" fill="#8DA399" opacity="0.55" />
+            <path d="M56,24 L76,22 L80,38 L66,46 L54,39 Z" fill="#8DA399" opacity="0.55" />
+            <path d="M90,34 L103,31 L101,46 L94,50 L92,41 Z" fill="#8DA399" opacity="0.6" />
+            <path d="M111,36 L118,35 L117,44 L111,44 Z" fill="#8DA399" opacity="0.65" />
+            <!-- New Guinea / Papua highlighted -->
+            <path d="M124,33 L137,29 L154,36 L176,41 L194,52 L190,59 L169,54 L148,51 L134,46 L124,41 Z" fill="#D9CEB8" stroke="#E2B95F" stroke-width="1" />
+            <!-- Concentric crisis pulse rings over Papua -->
+            <circle cx="152" cy="43" r="28" fill="none" stroke="#C84B31" stroke-width="1.1" opacity="0.35" stroke-dasharray="3 2.5" />
+            <circle cx="152" cy="43" r="19" fill="none" stroke="#C84B31" stroke-width="1.5" opacity="0.6" />
+            <circle cx="152" cy="43" r="10.5" fill="#C84B31" opacity="0.3" />
+            <circle cx="152" cy="43" r="4.5" fill="#C84B31" stroke="#FBF8F1" stroke-width="1.4" />
+            <text x="152" y="16" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="1.1" fill="#E2B95F">PAPUA REGION</text>
+
+            <!-- Metric emblem box -->
+            <rect x="205" y="11" width="84" height="60" rx="5" fill="#C84B31" stroke="#FBF8F1" stroke-width="1.2" />
+            <text x="247" y="42" text-anchor="middle" font-family="Consolas, monospace" font-size="27" font-weight="800" fill="#FBF8F1">62+</text>
+            <line x1="217" y1="48" x2="277" y2="48" stroke="#FBF8F1" stroke-width="0.9" opacity="0.5" />
+            <text x="247" y="61" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="800" letter-spacing="0.9" fill="#FBF8F1">DEATH TOLL</text>
+          </svg>
+        </div>
+        <p class="spotlight-body">Death toll rises to at least 62 with thousands displaced in Papua region; extra security forces deployed.</p>
+      </article>
+    </section>
+
+    <!-- 4. LOWER GLOBAL WIRE GRID (9 cards: 06-14, 3x3) -->
+    <section class="wire-deck">
+      <!-- 06 -->
+      <article class="card wire-card b-security">
+        <div class="wire-meta">
+          <div class="wire-meta-left">
+            <span class="pin-pill bg-security">06</span>
+            <span class="card-kicker c-security">RUSSIA &middot; SAROV</span>
+          </div>
+          <span class="wire-beat">SECURITY</span>
+        </div>
+        <h3 class="wire-title">Nuclear Center Blast Kills 5</h3>
+        <p class="wire-body">Conventional munitions blast at RFNC-VNIIEF kills 5; IAEA confirms zero radiation leak.</p>
+      </article>
+
+      <!-- 07 -->
+      <article class="card wire-card b-security">
+        <div class="wire-meta">
+          <div class="wire-meta-left">
+            <span class="pin-pill bg-security">07</span>
+            <span class="card-kicker c-security">CUBA &middot; HAVANA</span>
+          </div>
+          <span class="wire-beat">SECURITY</span>
+        </div>
+        <h3 class="wire-title">Jets Scrambled Over Leaflets</h3>
+        <p class="wire-body">Light aircraft drops free-election leaflets over Havana; D&iacute;az-Canel condemns airspace breach.</p>
+      </article>
+
+      <!-- 08 -->
+      <article class="card wire-card b-economy">
+        <div class="wire-meta">
+          <div class="wire-meta-left">
+            <span class="pin-pill bg-economy">08</span>
+            <span class="card-kicker c-economy">INDIA &middot; MUMBAI</span>
+          </div>
+          <span class="wire-beat">ECONOMY</span>
+        </div>
+        <h3 class="wire-title">RBI Surprises: +50 bps to 6.0%</h3>
+        <p class="wire-body">Central bank hikes repo rate as inflation tops 6%, lifting FY27 GDP forecast to 7.5%.</p>
+      </article>
+
+      <!-- 09 -->
+      <article class="card wire-card b-economy">
+        <div class="wire-meta">
+          <div class="wire-meta-left">
+            <span class="pin-pill bg-economy">09</span>
+            <span class="card-kicker c-economy">URUGUAY &middot; MONTEVIDEO</span>
+          </div>
+          <span class="wire-beat">ECONOMY</span>
+        </div>
+        <h3 class="wire-title">Mercosur Summit Rift</h3>
+        <p class="wire-body">Lula warns Milei&rsquo;s unilateral trade push crosses a &ldquo;red line&rdquo; at 69th bloc summit.</p>
+      </article>
+
+      <!-- 10 -->
+      <article class="card wire-card b-politics">
+        <div class="wire-meta">
+          <div class="wire-meta-left">
+            <span class="pin-pill bg-politics">10</span>
+            <span class="card-kicker c-politics">EUROPE &middot; BRUSSELS / G20</span>
+          </div>
+          <span class="wire-beat">POLITICS</span>
+        </div>
+        <h3 class="wire-title">EU Pharma Overhaul &amp; G20</h3>
+        <p class="wire-body">EU publishes landmark 20-year medicines reform; Kremlin names Lavrov (not Putin) for Florida G20.</p>
+      </article>
+
+      <!-- 11 -->
+      <article class="card wire-card b-economy">
+        <div class="wire-meta">
+          <div class="wire-meta-left">
+            <span class="pin-pill bg-economy">11</span>
+            <span class="card-kicker c-economy">USA &middot; CAPITOL / ARIZONA</span>
+          </div>
+          <span class="wire-beat">ECONOMY</span>
+        </div>
+        <h3 class="wire-title">Nvidia Hearing &amp; TSMC Site</h3>
+        <p class="wire-body">CEO Huang pressed in Senate on AI chip controls as TSMC breaks ground on 900-acre Arizona campus.</p>
+      </article>
+
+      <!-- 12 -->
+      <article class="card wire-card b-climate">
+        <div class="wire-meta">
+          <div class="wire-meta-left">
+            <span class="pin-pill bg-climate">12</span>
+            <span class="card-kicker c-climate">UZBEKISTAN &middot; GLOBAL</span>
+          </div>
+          <span class="wire-beat">CLIMATE</span>
+        </div>
+        <h3 class="wire-title">UN World Soil Day 2026</h3>
+        <p class="wire-body">Marked 5 Dec worldwide (&ldquo;Tackle Soil Compaction, Boost Food Production&rdquo;), spotlighting Tashkent talks.</p>
+      </article>
+
+      <!-- 13 -->
+      <article class="card wire-card b-sports">
+        <div class="wire-meta">
+          <div class="wire-meta-left">
+            <span class="pin-pill bg-sports">13</span>
+            <span class="card-kicker c-sports">ABU DHABI &middot; YAS MARINA</span>
+          </div>
+          <span class="wire-beat">SPORTS</span>
+        </div>
+        <h3 class="wire-title">F1 Season Finale Qualifying</h3>
+        <p class="wire-body">Floodlit qualifying caps 2026 after Mercedes&rsquo; Kimi Antonelli clinched youngest-ever title.</p>
+      </article>
+
+      <!-- 14 -->
+      <article class="card wire-card b-sports">
+        <div class="wire-meta">
+          <div class="wire-meta-left">
+            <span class="pin-pill bg-sports">14</span>
+            <span class="card-kicker c-sports">JAMAICA &amp; ORBIT</span>
+          </div>
+          <span class="wire-beat">SPORTS / SCI</span>
+        </div>
+        <h3 class="wire-title">Caribbean Final &amp; ISS Cargo</h3>
+        <p class="wire-body">All-Jamaican Cup decider in Kingston (Mount Pleasant vs Portmore) as ISS unpacks 9t Cygnus XL cargo.</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- 5. BOTTOM COLOPHON FOOTER (36px) -->
+  <footer class="footer">
+    <div class="beat-legend">
+      <span class="legend-item"><span class="legend-dot bg-politics"></span>POLITICS</span>
+      <span class="legend-item"><span class="legend-dot bg-security"></span>SECURITY</span>
+      <span class="legend-item"><span class="legend-dot bg-economy"></span>ECONOMY</span>
+      <span class="legend-item"><span class="legend-dot bg-climate"></span>CLIMATE &amp; SCI</span>
+      <span class="legend-item"><span class="legend-dot bg-sports"></span>SPORTS</span>
+    </div>
+    <div class="footer-right">SATURDAY, 5 DECEMBER 2026 &middot; GLOBAL DISPATCH EDITION</div>
+  </footer>
+</div>
+
+<script>
+(function renderWorldMap() {
+  const NS = 'http://www.w3.org/2000/svg';
+  const W = 580;
+  const H = 295;
+  const LAT_MAX = 82;
+  const LAT_MIN = -66;
+
+  // Day / night surface palette (legend swatches in .map-legend use the same values)
+  const DAY_OCEAN = '#1B4D44'; // painted by the base <rect>
+  const DAY_LAND = '#E4DAC4';
+  const NIGHT_OCEAN = '#0B211D';
+  const NIGHT_LAND = '#9C9483';
+
+  function px(lon) {
+    return ((lon + 180) / 360) * W;
+  }
+  function py(lat) {
+    return ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * H;
+  }
+  function el(tag, attrs, parent) {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      node.setAttribute(k, String(v));
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  // 1. Accurate Dec 5, 00:00 UTC solar terminator
+  // Declination delta = -22.35 deg, subsolar longitude lambda0 = 177.7 deg E
+  // Terminator curve: tan(lat) = -cos(lon - lambda0) / tan(delta)
+  // Night lies NORTH (above) of the curve in December.
+  const deg2rad = Math.PI / 180;
+  const rad2deg = 180 / Math.PI;
+  const delta = -22.35 * deg2rad;
+  const tanDelta = Math.tan(delta);
+  const lambda0 = 177.7;
+
+  const curvePts = [];
+  for (let lon = -180; lon <= 180; lon += 2) {
+    const cosH = Math.cos((lon - lambda0) * deg2rad);
+    const lat = Math.atan(-cosH / tanDelta) * rad2deg;
+    curvePts.push([px(lon), py(lat)]);
+  }
+
+  // Night region: top edge -> curve (right to left) -> close
+  let nightD = `M 0 0 L ${W} 0 `;
+  for (let i = curvePts.length - 1; i >= 0; i--) {
+    nightD += `L ${curvePts[i][0].toFixed(2)} ${curvePts[i][1].toFixed(2)} `;
+  }
+  nightD += 'Z';
+  document.getElementById('night-clip-shape').setAttribute('d', nightD);
+  el('path', { d: nightD, fill: NIGHT_OCEAN }, document.getElementById('layer-night-ocean'));
+
+  // 2. Graticule (translucent ivory so it reads on both day and night ocean)
+  const gGrat = document.getElementById('layer-graticule');
+  for (let lon = -150; lon <= 150; lon += 30) {
+    const x = px(lon).toFixed(1);
+    el('line', {
+      x1: x, y1: 0, x2: x, y2: H,
+      stroke: '#E4DAC4',
+      'stroke-opacity': lon === 0 ? '0.2' : '0.09',
+      'stroke-width': lon === 0 ? '0.9' : '0.6',
+      'stroke-dasharray': lon === 0 ? '3 3' : 'none',
+    }, gGrat);
+  }
+  for (let lat = -60; lat <= 60; lat += 30) {
+    const y = py(lat).toFixed(1);
+    el('line', {
+      x1: 0, y1: y, x2: W, y2: y,
+      stroke: '#E4DAC4',
+      'stroke-opacity': lat === 0 ? '0.22' : '0.09',
+      'stroke-width': lat === 0 ? '0.95' : '0.6',
+    }, gGrat);
+  }
+  // Tropics & Arctic circle (subtle)
+  for (const lat of [23.44, -23.44, 66.56]) {
+    const y = py(lat).toFixed(1);
+    el('line', {
+      x1: 0, y1: y, x2: W, y2: y,
+      stroke: '#F0CA6E',
+      'stroke-opacity': '0.16',
+      'stroke-width': '0.55',
+      'stroke-dasharray': '2 3',
+    }, gGrat);
+  }
+
+  // 3. Continent & island polygons (lon, lat pairs). Coasts near the 14 dispatch
+  //    anchors (Senegambia, U.S. East/Gulf coasts, Baja, Cuba, Jamaica, Persian Gulf,
+  //    Oman, Gujarat, Rio de la Plata) are traced from real coastal reference points.
+  const LANDMASSES = [
+    // North America
+    [
+      [-168,65],[-162,70],[-150,71],[-136,69],[-125,70],[-110,69],[-94,69],[-85,66],
+      [-92,61],[-80,52],[-76,62],[-65,60],[-56,52],[-60,46],
+      // Maritimes -> New England -> New York -> Mid-Atlantic -> Florida
+      [-63.6,44.6],[-65.9,43.7],[-67.0,44.8],[-70.2,43.6],[-70.6,42.6],[-70.0,41.8],
+      [-71.4,41.4],[-71.9,41.1],[-73.5,40.6],[-74.0,40.55],[-74.05,40.0],[-74.4,39.4],
+      [-74.95,38.93],[-75.1,38.3],[-75.95,37.1],[-75.5,35.25],[-76.6,34.7],[-77.95,33.85],
+      [-79.2,33.2],[-80.0,32.7],[-81.1,32.0],[-81.4,30.4],[-80.6,28.4],[-80.05,26.7],
+      [-80.2,25.3],[-81.1,25.15],[-81.8,26.5],[-82.7,27.8],[-82.8,29.0],[-84.3,30.0],
+      // Gulf of Mexico -> Yucatan -> Central America (Caribbean side)
+      [-85.4,29.7],[-87.2,30.4],[-88.5,30.35],[-89.6,30.2],[-89.2,29.1],[-91.2,29.3],
+      [-93.8,29.7],[-94.8,29.3],[-97.2,27.8],[-97.2,25.9],[-97.7,22.3],[-96.1,19.2],
+      [-94.5,18.2],[-92.3,18.6],[-90.7,19.6],[-90.4,21.0],[-88.0,21.5],[-86.8,21.5],
+      [-87.4,19.6],[-88.3,18.5],[-88.2,16.2],[-88.6,15.8],[-86.8,15.8],[-83.3,15.0],
+      [-83.6,12.0],[-83.0,10.0],[-81.4,8.8],[-79.5,9.6],[-77.4,8.6],
+      // Panama (Pacific side) -> Mexico Pacific coast -> Gulf of California
+      [-78.2,8.2],[-79.5,8.9],[-80.0,7.4],[-81.5,7.8],[-82.9,8.1],[-85.7,10.0],
+      [-87.5,13.0],[-91.5,13.9],[-92.2,14.5],[-94.5,16.1],[-96.5,15.7],[-99.9,16.85],
+      [-102.0,17.9],[-105.3,20.4],[-105.7,22.5],[-106.4,23.2],[-108.0,25.0],[-109.4,26.0],
+      [-110.9,27.9],[-111.9,28.8],[-113.5,31.3],[-114.8,31.8],
+      // Baja California (east coast south, west coast north)
+      [-114.8,31.0],[-113.5,29.0],[-112.3,27.3],[-111.3,26.0],[-110.3,24.2],[-109.4,23.2],
+      [-109.9,22.9],[-111.0,24.0],[-112.1,24.8],[-113.2,26.8],[-115.1,27.85],[-114.1,28.1],
+      [-115.2,29.4],[-115.95,30.4],[-116.6,31.85],[-117.1,32.55],
+      // California -> Pacific Northwest -> Alaska
+      [-117.3,33.2],[-118.4,33.75],[-118.8,34.0],[-120.6,34.55],[-121.9,36.6],[-122.5,37.7],
+      [-123.8,39.4],[-124.4,40.4],[-124.5,42.8],[-124.0,46.2],[-124.7,48.4],[-127.5,50.5],
+      [-130,54],[-134,57.5],[-138,59],[-145,60.3],[-148,60],[-151.5,59.2],[-158,56],
+      [-164,55],[-166,60],[-161,63]
+    ],
+    // Greenland
+    [
+      [-52,60],[-42,60],[-34,68],[-20,73],[-18,80],[-34,82],[-55,81],[-68,77],
+      [-58,72],[-53,66]
+    ],
+    // Baffin Island
+    [[-78,72],[-66,68],[-64,63],[-74,64],[-80,68]],
+    // Iceland
+    [[-24,65],[-14,66],[-14,63.5],[-23,63.8]],
+    // Cuba (Havana on the NW coast)
+    [
+      [-84.95,21.86],[-83.9,22.6],[-82.4,23.15],[-81.0,23.15],[-79.6,22.8],[-77.6,21.7],
+      [-75.6,21.0],[-74.13,20.24],[-75.6,19.9],[-77.7,19.85],[-77.2,20.6],[-78.6,21.5],
+      [-80.4,22.05],[-81.6,22.2],[-82.4,22.65],[-84.0,21.9]
+    ],
+    // Jamaica (Kingston on the SE coast)
+    [
+      [-78.37,18.27],[-77.9,18.47],[-77.1,18.42],[-76.45,18.18],[-76.18,17.92],
+      [-76.8,17.93],[-77.15,17.72],[-77.85,18.03]
+    ],
+    // Hispaniola
+    [[-74.3,18.5],[-71.6,19.9],[-68.4,18.5],[-71.4,17.9]],
+    // Puerto Rico
+    [[-67.25,18.5],[-65.6,18.4],[-65.6,18.0],[-67.2,17.95]],
+    // South America
+    [
+      [-77.4,8.6],[-75.5,10.4],[-74.2,11.2],[-72.0,12.2],[-70.2,11.9],[-68.0,10.5],
+      [-66.9,10.6],[-64.0,10.6],[-61.9,10.7],[-60.0,8.5],[-58.2,6.8],[-55.2,5.9],
+      [-52.3,4.9],[-50.0,1.8],[-48.5,-1.0],[-44.3,-2.5],[-38.5,-3.7],[-35.2,-5.8],
+      [-34.8,-7.1],[-35.6,-9.5],[-37.0,-11.0],[-38.5,-13.0],[-39.0,-15.0],[-39.7,-18.0],
+      [-40.3,-20.3],[-42.0,-22.9],[-43.2,-23.0],[-46.3,-24.0],[-48.5,-26.5],[-48.6,-28.5],
+      [-50.0,-30.0],[-52.1,-32.1],[-53.4,-33.75],
+      // Uruguay coast & Rio de la Plata estuary (Montevideo on the north shore)
+      [-54.95,-34.97],[-56.2,-34.9],[-57.85,-34.47],[-58.5,-34.0],[-58.4,-34.6],
+      [-57.3,-35.5],[-56.7,-36.3],
+      // Argentina Atlantic coast -> Tierra del Fuego -> Chile -> Peru -> Colombia
+      [-57.5,-38.0],[-60.0,-38.8],[-62.3,-38.9],[-62.1,-40.6],[-65.0,-41.0],[-63.6,-42.6],
+      [-65.0,-43.5],[-67.5,-46.0],[-65.8,-47.1],[-68.0,-50.0],[-69.2,-51.6],[-68.4,-52.4],
+      [-65.3,-54.7],[-67.3,-55.9],[-71.0,-55.0],[-73.5,-52.5],[-75.5,-48.5],[-74.0,-44.0],
+      [-73.6,-37.0],[-71.6,-33.0],[-71.3,-29.9],[-70.4,-23.6],[-70.3,-18.5],[-71.4,-17.6],
+      [-76.2,-14.0],[-77.1,-12.0],[-79.0,-8.1],[-81.3,-4.6],[-80.9,-2.2],[-80.1,0.0],
+      [-79.0,1.5],[-77.5,3.8],[-77.4,6.5],[-78.0,7.5]
+    ],
+    // UK & Ireland
+    [[-5.5,50.1],[1.6,51.2],[1.4,53.0],[-1.8,55.6],[-3.2,58.6],[-6.0,57.5],[-5.0,54.2],[-5.2,51.6]],
+    [[-10.2,51.8],[-6.1,52.3],[-6.0,55.1],[-9.5,54.4]],
+    // Continental Europe + Scandinavia + Russia + Asia
+    [
+      // Iberia -> France -> Benelux -> Denmark -> Scandinavia -> Arctic Russia
+      [-9.3,37.0],[-9.2,43.0],[-1.8,43.5],[-4.7,48.4],[2.0,51.0],[8.5,54.0],
+      [8.2,57.0],[11.0,57.5],[10.5,54.5],[14.0,54.2],[19.5,54.6],[21.5,57.5],
+      [24.5,59.5],[28.0,60.2],[21.5,61.0],[24.5,65.5],[20.0,63.5],[17.0,59.0],
+      [13.0,55.5],[11.5,59.0],[5.2,60.5],[10.5,64.5],[18.0,69.0],[28.0,71.0],
+      [33.0,69.0],[41.0,67.0],[44.0,66.0],[58.0,69.5],[68.0,72.5],[78.0,72.5],
+      [90.0,74.0],[105.0,77.5],[124.0,73.5],[142.0,73.0],[162.0,69.5],[178.0,66.5],
+      // Far East Russia -> Kamchatka -> China -> SE Asia -> India
+      [172.0,61.0],[162.0,59.5],[162.0,52.5],[156.5,51.5],[156.0,58.0],[143.0,59.5],
+      [137.0,54.0],[141.0,51.5],[135.5,43.5],[130.5,42.5],[129.0,35.2],[126.2,35.5],
+      [125.0,39.8],[121.5,39.0],[118.0,39.0],[122.0,37.0],[121.8,31.2],[120.5,27.0],
+      [114.2,22.3],[108.5,21.5],[109.2,13.0],[105.0,9.0],[100.5,13.5],[100.2,8.0],
+      [104.0,1.4],[101.2,3.0],[98.5,8.0],[97.5,16.5],[94.5,16.0],[92.0,21.5],
+      [88.0,22.0],[85.0,19.5],[80.2,13.0],[77.5,8.1],[74.8,13.0],
+      // India west coast (Mumbai) -> Gujarat -> Makran -> Iran Gulf coast
+      [72.85,19.0],[72.6,21.3],[72.6,22.3],[71.0,20.75],[69.6,21.6],[68.95,22.25],
+      [69.8,22.6],[68.4,23.6],[67.0,24.8],[64.5,25.25],[62.3,25.1],[60.6,25.3],
+      [57.8,25.65],[57.0,26.9],[56.3,27.15],[54.9,26.55],[53.5,26.9],[52.6,27.4],
+      [51.4,27.9],[50.85,28.95],[50.1,30.1],[49.6,30.0],[48.8,30.0],
+      // Kuwait -> Saudi Gulf coast -> Qatar (Doha) -> UAE (Abu Dhabi) -> Musandam
+      [48.0,29.4],[48.5,28.2],[49.6,27.0],[50.15,26.4],[50.8,24.75],[50.75,25.4],
+      [51.0,25.95],[51.22,26.15],[51.55,25.9],[51.53,25.29],[51.6,25.1],[51.55,24.95],
+      [51.35,24.6],[52.0,24.15],[52.7,24.15],[53.6,24.1],[54.37,24.47],[55.0,25.0],
+      [55.3,25.27],[55.95,25.8],[56.35,26.38],
+      // Gulf of Oman -> Oman Arabian Sea coast -> Yemen -> Red Sea
+      [56.27,25.6],[56.35,25.12],[56.75,24.35],[58.6,23.62],[59.5,22.57],[59.8,22.5],
+      [58.6,20.4],[57.7,19.6],[57.8,19.0],[56.7,18.1],[55.3,17.4],[54.1,17.0],
+      [52.2,15.6],[49.1,14.5],[45.0,12.8],[43.4,12.65],[42.95,14.8],[42.55,16.9],
+      [41.0,19.5],[39.15,21.5],
+      // Levant -> Anatolia -> Black Sea -> Balkans -> Italy -> Med Europe
+      [34.8,29.5],[32.5,31.2],[35.5,33.5],[36.0,36.8],[30.5,36.5],
+      [26.2,39.5],[29.0,41.2],[36.0,41.8],[41.5,41.5],[38.0,45.0],[33.5,45.0],
+      [28.5,44.5],[26.5,41.0],[23.5,38.0],[22.5,36.5],[20.0,39.5],[14.0,45.5],
+      [12.5,44.0],[16.0,41.0],[18.2,40.0],[15.8,38.0],[12.5,41.8],[9.0,44.4],
+      [5.0,43.3],[3.2,42.3],[-0.5,38.5],[-5.5,36.0]
+    ],
+    // Africa (Senegambia coast: Cap-Vert -> Banjul -> Casamance -> Guinea traced closely)
+    [
+      [-17.45,14.72],[-16.5,16.05],[-16.05,18.1],[-16.5,19.6],[-17.05,20.8],[-16.0,23.7],
+      [-14.5,26.1],[-12.9,27.9],[-9.6,30.4],[-7.6,33.6],[-5.8,35.8],[3.0,36.8],
+      [10.5,37.0],[11.5,33.0],[20.0,32.5],[25.0,31.5],[32.5,31.2],[35.0,25.0],
+      [40.0,15.5],[43.3,12.5],[51.2,11.8],[48.5,4.5],[41.5,-1.5],[39.5,-7.0],
+      [40.5,-15.0],[35.0,-20.0],[32.5,-26.5],[28.0,-33.0],[20.0,-34.8],[18.4,-34.0],
+      [15.0,-26.0],[12.0,-16.0],[12.5,-6.0],[9.3,0.4],[9.7,4.0],[8.6,4.5],
+      [6.0,4.3],[3.4,6.4],[-0.2,5.6],[-4.0,5.25],[-7.6,4.4],[-10.8,6.3],
+      [-13.2,8.5],[-13.7,9.5],[-14.8,10.8],[-15.6,11.8],[-16.75,12.4],[-16.75,13.1],
+      [-16.58,13.45],[-16.8,13.85],[-17.0,14.4]
+    ],
+    // Madagascar
+    [[49.3,-12.0],[50.3,-15.5],[47.0,-25.0],[43.7,-24.5],[44.5,-18.0],[48.0,-13.5]],
+    // Sri Lanka
+    [[80.0,9.7],[81.8,7.4],[80.6,6.0],[79.8,7.5]],
+    // Japan (Honshu + Hokkaido + Kyushu simplified)
+    [[130.5,31.5],[131.5,34.0],[136.5,34.6],[140.8,35.8],[141.5,40.8],[139.8,41.0],[137.0,37.0],[132.0,34.8],[130.0,33.0]],
+    [[140.5,42.0],[145.5,43.3],[144.0,45.2],[141.5,45.0]],
+    // Taiwan
+    [[121.6,25.2],[121.6,22.7],[120.7,22.0],[120.2,23.5]],
+    // Philippines
+    [[120.2,18.4],[122.4,17.0],[124.0,13.0],[121.0,13.8],[119.8,16.0]],
+    [[122.5,9.0],[126.2,9.5],[125.5,6.0],[122.0,6.8]],
+    // Indonesia: Sumatra, Java, Borneo, Sulawesi, New Guinea
+    [[95.3,5.5],[99.5,3.2],[104.5,-2.0],[105.7,-5.8],[103.5,-5.5],[98.0,0.5]],
+    [[105.5,-6.3],[114.4,-7.9],[114.0,-8.7],[106.0,-7.0]],
+    [[109.2,1.6],[117.5,6.5],[118.8,1.2],[116.2,-3.8],[111.5,-3.2],[109.5,-1.0]],
+    [[119.2,1.0],[125.0,1.5],[122.5,-4.5],[119.5,-5.3],[119.5,-1.2]],
+    [[131.0,-1.5],[135.5,-2.5],[141.0,-2.6],[147.5,-6.5],[150.5,-10.2],[147.0,-9.8],[141.0,-8.8],[137.5,-5.0],[133.5,-3.8]],
+    // Australia
+    [
+      [114.0,-22.0],[122.2,-18.0],[129.0,-14.8],[131.0,-11.5],[136.5,-12.2],
+      [136.0,-15.5],[141.5,-16.5],[142.5,-10.8],[145.5,-15.0],[149.5,-21.5],
+      [153.5,-28.0],[151.2,-33.9],[149.9,-37.5],[144.8,-38.4],[138.5,-35.5],
+      [131.0,-31.8],[122.0,-34.0],[115.0,-34.2],[113.5,-26.0]
+    ],
+    // Tasmania
+    [[144.8,-40.8],[148.2,-41.0],[147.0,-43.4],[145.3,-42.5]],
+    // New Zealand
+    [[173.0,-34.5],[178.4,-37.7],[175.3,-41.5],[173.8,-39.0]],
+    [[172.5,-41.0],[170.5,-45.8],[166.6,-46.2],[168.0,-43.5]]
+  ];
+
+  // Same polygons twice: day-lit land everywhere, night land clipped to the night hemisphere
+  const gLand = document.getElementById('layer-land');
+  const gLandNight = document.getElementById('layer-land-night');
+  for (const ring of LANDMASSES) {
+    const pts = ring.map(([lon, lat]) => `${px(lon).toFixed(2)},${py(lat).toFixed(2)}`).join(' ');
+    el('polygon', {
+      class: 'land-shape',
+      points: pts,
+      fill: DAY_LAND,
+      stroke: '#7C9A90',
+      'stroke-width': '0.7',
+      'stroke-linejoin': 'round',
+    }, gLand);
+    el('polygon', {
+      points: pts,
+      fill: NIGHT_LAND,
+      stroke: '#55716A',
+      'stroke-width': '0.7',
+      'stroke-linejoin': 'round',
+    }, gLandNight);
+  }
+
+  // 4. Terminator line: soft twilight glow + crisp dashed gold edge
+  const gTerm = document.getElementById('layer-terminator');
+  let lineD = `M ${curvePts[0][0].toFixed(2)} ${curvePts[0][1].toFixed(2)} `;
+  for (let i = 1; i < curvePts.length; i++) {
+    lineD += `L ${curvePts[i][0].toFixed(2)} ${curvePts[i][1].toFixed(2)} `;
+  }
+  el('path', {
+    d: lineD,
+    fill: 'none',
+    stroke: '#F0CA6E',
+    'stroke-width': '4.5',
+    opacity: '0.16',
+  }, gTerm);
+  el('path', {
+    d: lineD,
+    fill: 'none',
+    stroke: '#F0CA6E',
+    'stroke-width': '1.2',
+    'stroke-dasharray': '4 3',
+    opacity: '0.85',
+  }, gTerm);
+
+  // Subsolar point at its exact position (177.7E, 22.35S), clipped at the map edge
+  const sx = px(lambda0).toFixed(2);
+  const sy = py(-22.35).toFixed(2);
+  el('circle', { cx: sx, cy: sy, r: 5.5, fill: '#F0CA6E', opacity: '0.25' }, gTerm);
+  el('circle', { cx: sx, cy: sy, r: 2.3, fill: '#F0CA6E' }, gTerm);
+
+  // 5. Subtle ISS 51.6 deg inclination orbital pass hint (for pin 14)
+  const gOrbit = document.getElementById('layer-orbit');
+  let orbitD = '';
+  for (let lon = -180; lon <= 180; lon += 4) {
+    const lat = 51.6 * Math.sin(((lon + 105) * deg2rad));
+    const x = px(lon).toFixed(1);
+    const y = py(lat).toFixed(1);
+    orbitD += (lon === -180 ? `M ${x} ${y} ` : `L ${x} ${y} `);
+  }
+  el('path', {
+    d: orbitD,
+    fill: 'none',
+    stroke: '#C9A6BF',
+    'stroke-width': '0.9',
+    'stroke-dasharray': '2.5 3.5',
+    opacity: '0.6',
+  }, gOrbit);
+
+  // 6. All 14 numbered, color-coded pins
+  const COLORS = {
+    politics: '#1D5B8C',
+    security: '#C84B31',
+    economy: '#A86E0F',
+    climate: '#1E754E',
+    sports: '#7B2D5F',
+  };
+
+  // lon/lat = exact geographic anchor. dx/dy = visual offset of the pin circle in map px.
+  // leader: true -> pin is pulled off a crowded anchor; a hairline leader joins it to a
+  // visible anchor dot. Every other pin keeps its exact anchor inside its own circle.
+  const PINS = [
+    { id: '01', lon: -16.58,  lat: 13.45,  beat: 'politics', dx: 5 },                       // Banjul, The Gambia
+    { id: '02', lon: 51.53,   lat: 25.29,  beat: 'security', dx: -12, dy: -10, leader: true }, // Doha, Qatar
+    { id: '03', lon: -74.01,  lat: 40.71,  beat: 'economy',  dx: 1,   dy: 2 },              // New York, U.S. East Coast
+    { id: '04', lon: 151.21,  lat: -33.87, beat: 'climate' },                               // Sydney, SE Australia
+    { id: '05', lon: 138.0,   lat: -4.0,   beat: 'security' },                              // Papua, Indonesia
+    { id: '06', lon: 43.33,   lat: 54.93,  beat: 'security' },                              // Sarov, Russia
+    { id: '07', lon: -82.38,  lat: 23.14,  beat: 'security', dx: -14, dy: -6,  leader: true }, // Havana, Cuba
+    { id: '08', lon: 72.88,   lat: 19.08,  beat: 'economy' },                               // Mumbai, India
+    { id: '09', lon: -56.19,  lat: -34.90, beat: 'economy',  dx: 2 },                       // Montevideo, Uruguay
+    { id: '10', lon: 4.35,    lat: 50.85,  beat: 'politics' },                              // Brussels, Belgium
+    { id: '11', lon: -112.07, lat: 33.45,  beat: 'economy',  dx: 3 },                       // Phoenix, Arizona
+    { id: '12', lon: 69.24,   lat: 41.30,  beat: 'climate' },                               // Tashkent, Uzbekistan
+    { id: '13', lon: 54.60,   lat: 24.47,  beat: 'sports',   dx: 4,   dy: 18, leader: true }, // Yas Marina, Abu Dhabi
+    { id: '14', lon: -76.79,  lat: 17.97,  beat: 'sports',   dx: 13,  dy: 7,  leader: true }, // Kingston, Jamaica
+  ];
+
+  const gPins = document.getElementById('layer-pins');
+  const PIN_R = 9.0;
+  const PIN_STROKE = 1.5;
+
+  // Leaders + anchor dots first so pin circles sit cleanly on top
+  for (const p of PINS) {
+    if (!p.leader) continue;
+    const ax = px(p.lon);
+    const ay = py(p.lat);
+    const cx = ax + (p.dx || 0);
+    const cy = ay + (p.dy || 0);
+    const len = Math.hypot(cx - ax, cy - ay);
+    const t = (len - PIN_R - PIN_STROKE / 2) / len; // stop at the circle's outer edge
+    const ex = ax + (cx - ax) * t;
+    const ey = ay + (cy - ay) * t;
+    // dark under-stroke keeps the hairline crisp over light land and dark sea alike
+    el('line', {
+      x1: ax.toFixed(2), y1: ay.toFixed(2), x2: ex.toFixed(2), y2: ey.toFixed(2),
+      stroke: '#0B211D',
+      'stroke-width': '2.4',
+      'stroke-linecap': 'round',
+      opacity: '0.55',
+    }, gPins);
+    el('line', {
+      class: 'map-pin-leader',
+      'data-pin': p.id,
+      x1: ax.toFixed(2), y1: ay.toFixed(2), x2: ex.toFixed(2), y2: ey.toFixed(2),
+      stroke: '#FBF8F1',
+      'stroke-width': '0.9',
+      'stroke-linecap': 'round',
+    }, gPins);
+  }
+  for (const p of PINS) {
+    if (!p.leader) continue;
+    el('circle', {
+      class: 'map-pin-anchor',
+      'data-pin': p.id,
+      cx: px(p.lon).toFixed(2),
+      cy: py(p.lat).toFixed(2),
+      r: '1.9',
+      fill: '#F0CA6E',
+      stroke: '#0B211D',
+      'stroke-width': '0.8',
+    }, gPins);
+  }
+
+  // Numbered pin circles
+  for (const p of PINS) {
+    const ax = px(p.lon);
+    const ay = py(p.lat);
+    const cx = ax + (p.dx || 0);
+    const cy = ay + (p.dy || 0);
+    const color = COLORS[p.beat];
+
+    // Subtle drop shadow ring
+    el('circle', {
+      cx: cx.toFixed(2), cy: (cy + 1).toFixed(2),
+      r: (PIN_R + 0.6).toFixed(1),
+      fill: '#061412',
+      opacity: '0.45',
+    }, gPins);
+
+    // Main pin circle (audited by render-poster.mjs: spacing, anchor coverage, leaders)
+    el('circle', {
+      class: 'map-pin-circle',
+      'data-pin': p.id,
+      'data-lon': p.lon,
+      'data-lat': p.lat,
+      'data-ax': ax.toFixed(2),
+      'data-ay': ay.toFixed(2),
+      'data-leader': p.leader ? '1' : '0',
+      cx: cx.toFixed(2),
+      cy: cy.toFixed(2),
+      r: PIN_R.toFixed(1),
+      fill: color,
+      stroke: '#FBF8F1',
+      'stroke-width': String(PIN_STROKE),
+    }, gPins);
+
+    const lbl = el('text', {
+      x: cx.toFixed(2),
+      y: (cy + 3.2).toFixed(2),
+      'text-anchor': 'middle',
+      'font-family': 'Consolas, "Courier New", monospace',
+      'font-size': '9.2',
+      'font-weight': '700',
+      fill: '#FBF8F1',
+    }, gPins);
+    lbl.textContent = p.id;
+  }
+})();
+</script>
+</body>
+</html>
